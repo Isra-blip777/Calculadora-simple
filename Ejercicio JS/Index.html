@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora Simple</title>
+  <!-- Aquí enlazamos el archivo CSS -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Contenedor principal -->
+  <div class="calculadora">
+    <h2>Calculadora</h2>
+
+    <!-- Input primer número -->
+    <input type="number" id="num1" placeholder="Ingresa el primer número">
+
+    <!-- Input segundo número -->
+    <input type="number" id="num2" placeholder="Ingresa el segundo número">
+
+    <!-- Selector de operación -->
+    <select id="operacion">
+      <option value="suma">Suma</option>
+      <option value="resta">Resta</option>
+      <option value="multiplicacion">Multiplicación</option>
+      <option value="division">División</option>
+    </select>
+
+    <!-- Botón para ejecutar la operación -->
+    <button onclick="calcular()">Calcular</button>
+
+    <!-- Resultado -->
+    <div id="resultado"></div>
+  </div>
+
+  <script>
+    // Función principal para realizar el cálculo
+    function calcular() {
+      let numero1 = parseFloat(document.getElementById('num1').value);
+      let numero2 = parseFloat(document.getElementById('num2').value);
+      let operacion = document.getElementById('operacion').value;
+      let resultado;
+
+      // Validar que sean números
+      if (isNaN(numero1) || isNaN(numero2)) {
+        document.getElementById('resultado').innerText = "Por favor ingresa números válidos.";
+        return;
+      }
+
+      // Operaciones básicas
+      if (operacion === "suma") {
+        resultado = numero1 + numero2;
+      } else if (operacion === "resta") {
+        resultado = numero1 - numero2;
+      } else if (operacion === "multiplicacion") {
+        resultado = numero1 * numero2;
+      } else if (operacion === "division") {
+        if (numero2 === 0) {
+          document.getElementById('resultado').innerText = "No se puede dividir entre 0.";
+          return;
+        }
+        resultado = numero1 / numero2;
+      }
+
+      // Mostrar resultado
+      document.getElementById('resultado').innerText = "Resultado: " + resultado;
+    }
+  </script>
+</body>
+</html>
